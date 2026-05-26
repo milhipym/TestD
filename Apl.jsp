@@ -48,6 +48,17 @@ article[id^="ZBA"] { padding: 0 !important; margin: 0 !important; display: block
 .pet.popPet.dialog .fixed_bottom_button > ul { z-index: 99999 !important; background-color: #fcfaf6 !important; }
 body.dialog_open { overflow: hidden !important; }
 
+/* === 아래에서 위로 올라오는 슬라이드업 애니메이션 제거 === */
+.pet.popPet.dialog,
+.pet.popPet.dialog .dialog_wrap {
+	transition: none !important;
+	animation: none !important;
+}
+.pet.popPet.dialog.bottom .dialog_wrap,
+.pet.popPet.dialog.bottom.show .dialog_wrap {
+	transform: none !important;
+}
+
 /* 휴대폰/카카오 인증 토글 버튼 */
 .pet.popPet.dialog .btn_toggle {
 	list-style: none !important;
