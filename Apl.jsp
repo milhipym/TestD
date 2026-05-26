@@ -183,19 +183,14 @@ body.dialog_open { overflow: hidden !important; }
 // === EmartDialog 헬퍼 ===
 if (typeof window.EmartDialog === "undefined") {
 	window.EmartDialog = {
-		// iOS 18+ 에서 dialog 열렸을 때 본문 스크롤이 dialog touch 좌표에 영향 주는 버그 방지
-		// 현재 스크롤 위치 저장 → body 를 position:fixed 로 고정 (dialog 닫을 때 복원)
+		// iOS(사파리/크롬)에서 body 를 position:fixed + top:-scrollY 로 고정하면
+		// 화면은 제대로 그려지지만 터치 hit-test 좌표가 스크롤량만큼 위로 어긋나는 버그가 있음.
+		// → position:fixed 를 쓰지 않고, 배경 스크롤 잠금은 body.dialog_open { overflow:hidden } 에만 의존.
 		_scrollY: 0,
 		_lockBody: function() {
 			// 첫 dialog 만 lock (중첩 dialog 시 중복 실행 방지)
 			if ($(".pet.popPet.dialog.show").length === 0) {
 				this._scrollY = window.scrollY || window.pageYOffset || 0;
-				$("body").css({
-					"position": "fixed",
-					"top": -this._scrollY + "px",
-					"width": "100%",
-					"overflow": "hidden"
-				});
 			}
 			$("body").addClass("dialog_open");
 		},
@@ -203,12 +198,6 @@ if (typeof window.EmartDialog === "undefined") {
 			// 마지막 dialog 닫힐 때만 복원
 			if ($(".pet.popPet.dialog.show").length === 0) {
 				$("body").removeClass("dialog_open");
-				$("body").css({
-					"position": "",
-					"top": "",
-					"width": "",
-					"overflow": ""
-				});
 				window.scrollTo(0, this._scrollY);
 			}
 		},
